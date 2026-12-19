@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Web profesional para tu negocio local en Orihuela Costa y Costa Blanca por 199 €: diseño, dominio y hosting un año, botón de WhatsApp y mapa. Sin letra pequeña." /> <link rel="canonical" href="https://cmcvtrader.github.io/cmcvtrader/landing/" />
+<link rel="icon" href="data:," />
+<title>Tu web profesional por 199 € en Orihuela Costa — diseño, dominio y hosting incluidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#F8F7F4; --ink:#1A1A1A; --gold:#C9A84C; --gold-dark:#A8893A;
+    --stone:#E0DDD8; --stone-soft:#EFECE6; --muted:#6B675F; --white:#FFFFFF;
+    --wa:#1FA855;
+    --radius:28px;
+    --shadow:0 24px 60px rgba(26,26,26,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+  h1{font-size:clamp(2.6rem,9vw,4.6rem);letter-spacing:-.01em}
+  h2{font-size:clamp(2rem,6.5vw,3.2rem)}
+  h3{font-size:1.45rem}
+  em.gold{font-style:italic;color:var(--gold-dark)}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"Space Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+  .eyebrow{color:var(--gold-dark);display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  section{padding:72px 0}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:620px}
+
+  /* Cabecera píldora translúcida */
+  header{position:sticky;top:14px;z-index:50;padding:0 14px}
+  .nav{
+    max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;
+    background:rgba(248,247,244,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--stone);border-radius:999px;padding:8px 8px 8px 22px;
+    box-shadow:0 10px 34px rgba(26,26,26,.07);
+  }
+  .brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:1.02rem}
+  .brand span{color:var(--gold-dark)}
+  .nav nav{display:none;gap:26px;margin-left:auto}
+  .nav nav a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted);padding:8px 2px}
+  .nav nav a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border-radius:999px;padding:15px 28px;font-weight:700;font-size:1rem;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    min-height:52px;transition:transform .18s ease,background .18s ease,color .18s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-dark{background:var(--ink);color:var(--cream)}
+  .btn-dark:hover{background:#000}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-gold:hover{background:var(--gold-dark);color:#fff}
+  .btn-ghost{background:transparent;border-color:var(--stone);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-sm{padding:11px 22px;min-height:44px;font-size:.94rem;margin-left:auto}
+  @media(min-width:820px){.nav nav{display:flex}.btn-sm{margin-left:0}}
+
+  /* Hero */
+  .hero{padding:56px 0 64px}
+  .hero-grid{display:grid;gap:44px;align-items:center}
+  @media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}.hero{padding:84px 0 88px}}
+  .hero h1{margin:20px 0 18px}
+  .price-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 8px}
+  .price{font-family:"Cormorant Garamond",serif;font-size:clamp(3.4rem,11vw,5rem);font-weight:600;line-height:1}
+  .price small{font-size:.42em;color:var(--gold-dark)}
+  .price-note{color:var(--muted);font-weight:600;max-width:260px;line-height:1.45}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--muted);font-size:.94rem;font-weight:600}
+  .hero-points li{list-style:none;display:flex;align-items:center;gap:8px}
+  .hero-points{padding:0}
+  .check{flex:none;width:20px;height:20px;border-radius:50%;background:var(--stone-soft);display:grid;place-items:center}
+  .check svg{width:11px;height:11px}
+
+  /* Maqueta de navegador */
+  .mock-card{background:var(--white);border:1px solid var(--stone);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--stone-soft)}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--stone)}
+  .dot:nth-child(2){background:#D8C690}.dot:nth-child(3){background:var(--gold)}
+  .mock-url{margin-left:10px;background:var(--cream);border:1px solid var(--stone-soft);border-radius:999px;padding:5px 16px;font-size:.8rem;color:var(--muted);font-family:"Space Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mock-body{padding:30px 28px 26px;background:linear-gradient(180deg,#FCFBF8,var(--cream))}
+  .mock-body .mono{color:var(--gold-dark);font-size:.64rem}
+  .mock-title{font-family:"Cormorant Garamond",serif;font-size:2.15rem;font-weight:600;line-height:1.1;margin:12px 0 10px}
+  .mock-sub{color:var(--muted);font-size:.95rem;max-width:340px}
+  .mock-cta{display:inline-flex;margin-top:20px;background:var(--ink);color:var(--cream);border-radius:999px;padding:11px 22px;font-weight:700;font-size:.9rem}
+  .mock-services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+  .mock-services div{background:var(--white);border:1px solid var(--stone-soft);border-radius:18px;padding:14px 12px;font-size:.8rem;font-weight:700;line-height:1.35}
+  .mock-services span{display:block;color:var(--gold-dark);font-family:"Space Mono",monospace;font-size:.62rem;letter-spacing:.14em;margin-bottom:6px}
+  .sector-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .sector{
+    border:1px solid var(--stone);background:var(--white);border-radius:999px;
+    padding:10px 18px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;min-height:44px;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .sector[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .sector-hint{color:var(--muted);font-size:.88rem;margin-top:12px}
+
+  /* Incluye */
+  .sec-head{max-width:680px;margin-bottom:40px}
+  .sec-head h2{margin:16px 0 14px}
+  .grid{display:grid;gap:16px}
+  @media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--white);border:1px solid var(--stone);border-radius:var(--radius);padding:28px}
+  .card .num{font-family:"Space Mono",monospace;color:var(--gold-dark);font-size:.78rem;letter-spacing:.16em}
+  .card h3{margin:14px 0 8px}
+  .card p{color:var(--muted);font-size:.97rem}
+  .icon{width:46px;height:46px;border-radius:16px;background:var(--stone-soft);display:grid;place-items:center}
+  .icon svg{width:22px;height:22px;stroke:var(--gold-dark)}
+
+  /* Ejemplo real */
+  .example{background:var(--ink);color:var(--cream);border-radius:36px;padding:44px 28px}
+  @media(min-width:820px){.example{padding:64px}}
+  .example .eyebrow{color:var(--gold)}
+  .example h2{margin:16px 0 14px;max-width:560px}
+  .example .lead{color:#CFC9BC}
+  .example-tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 34px;padding:0}
+  .example-tags li{list-style:none;border:1px solid #3A3A36;border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:600;color:#E8E2D4}
+
+  /* Proceso */
+  .steps{display:grid;gap:16px;counter-reset:step}
+  @media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{background:var(--stone-soft);border-radius:var(--radius);padding:28px}
+  .step .n{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.6rem;color:var(--gold-dark);line-height:1}
+  .step h3{margin:14px 0 8px}
+  .step p{color:var(--muted);font-size:.96rem}
+
+  /* Precio */
+  .price-card{
+    background:var(--white);border:1px solid var(--stone);border-radius:36px;box-shadow:var(--shadow);
+    padding:40px 28px;display:grid;gap:34px;
+  }
+  @media(min-width:860px){.price-card{grid-template-columns:1fr 1fr;padding:56px;align-items:center}}
+  .price-big{font-family:"Cormorant Garamond",serif;font-size:clamp(4.4rem,14vw,6.4rem);font-weight:600;line-height:1}
+  .price-big small{font-size:.38em;color:var(--gold-dark)}
+  .includes{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .includes li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+  .includes .check{background:var(--stone-soft);margin-top:2px}
+  .fineprint{color:var(--muted);font-size:.9rem;margin-top:18px}
+
+  /* FAQ */
+  .faq{max-width:780px}
+  details{border-bottom:1px solid var(--stone)}
+  summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;
+    padding:22px 4px;font-weight:700;font-size:1.05rem;min-height:44px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .plus{flex:none;width:34px;height:34px;border:1px solid var(--stone);border-radius:50%;display:grid;place-items:center;font-weight:400;font-size:1.25rem;color:var(--gold-dark);transition:transform .2s}
+  details[open] summary .plus{transform:rotate(45deg)}
+  details p{color:var(--muted);padding:0 4px 24px;max-width:660px}
+
+  /* CTA final */
+  .final{text-align:center;padding:84px 0 96px}
+  .final h2{max-width:640px;margin:16px auto 16px}
+  .final .lead{margin:0 auto}
+  .final .eyebrow{justify-content:center}
+  .final .eyebrow::after{content:"";width:34px;height:1px;background:var(--gold)}
+  .final .hero-ctas{justify-content:center}
+
+  footer{border-top:1px solid var(--stone);padding:34px 0 110px;color:var(--muted);font-size:.92rem}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center}
+  footer a{font-weight:700;color:var(--ink);text-decoration:none;padding:8px 0;display:inline-block}
+
+  /* Botón flotante */
+  .float-cta{
+    position:fixed;right:18px;z-index:60;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);
+    border-radius:999px;padding:14px 22px;font-weight:800;text-decoration:none;min-height:54px;
+    box-shadow:0 16px 40px rgba(26,26,26,.28);
+  }
+  .float-cta svg{width:21px;height:21px}
+  .float-cta .p{color:var(--gold)}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2f47d8c5-e01f-4c25-9ca4-a27578224e11"></script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#inicio">cmcv<span>trader</span></a>
+    <nav aria-label="Secciones">
+      <a href="#incluye">Qué incluye</a>
+      <a href="#ejemplo">Ejemplo real</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn btn-dark btn-sm" href="#precio">Mi web · 199&nbsp;€</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="mono eyebrow">Web profesional para negocios locales</p>
+        <h1>Tu web profesional por 199 € en <em class="gold">Orihuela Costa</em></h1>
+        <p class="lead">Diseño cuidado, tu propio dominio y hosting, con mapa, botón de WhatsApp y formulario de contacto. Sin cuotas mensuales sorpresa: un precio cerrado para el primer año.</p>
+        <div class="price-line">
+          <p class="price">199&nbsp;<small>€</small></p>
+          <p class="price-note">Diseño + dominio + hosting incluidos durante un año</p>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://wa.me/34635558042?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20web%20de%20199%20%E2%82%AC" data-umami-event="clic-whatsapp" target="_blank" rel="noopener">Quiero mi web por 199&nbsp;€</a>
+          <a class="btn btn-ghost" href="#ejemplo">Ver un ejemplo real</a>
+        </div>
+        <ul class="hero-points">
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Precio cerrado</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Adaptada a móvil</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Con tu dominio propio</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="mock-card" aria-label="Vista previa de ejemplo de la estructura de la web">
+          <div class="mock-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="mock-url" id="mockUrl">tunegocio.es</span>
+          </div>
+          <div class="mock-body">
+            <p class="mono" id="mockKicker">Peluquería y estética</p>
+            <p class="mock-title" id="mockTitle">Belleza con calma, <em class="gold">resultados</em> que se notan.</p>
+            <p class="mock-sub" id="mockSub">Reserva tu cita, conoce nuestros servicios y encuéntranos en el mapa.</p>
+            <span class="mock-cta" id="mockCta">Reservar cita</span>
+            <div class="mock-services" id="mockServices"></div>
+          </div>
+        </div>
+        <div class="sector-row" role="group" aria-label="Elige tu sector para ver cómo se adapta la web">
+          <button class="sector" type="button" data-sector="peluqueria" aria-pressed="true">Peluquería</button>
+          <button class="sector" type="button" data-sector="bar" aria-pressed="false">Bar / restaurante</button>
+          <button class="sector" type="button" data-sector="taller" aria-pressed="false">Taller</button>
+          <button class="sector" type="button" data-sector="clinica" aria-pressed="false">Clínica / fisio</button>
+        </div>
+        <p class="sector-hint">Toca tu sector: la misma estructura, adaptada a tu negocio, tus textos y tus fotos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section id="incluye">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="mono eyebrow">Qué incluye</p>
+        <h2>Todo lo que tu negocio necesita, <em class="gold">sin extras escondidos</em></h2>
+        <p class="lead">La estructura es la de una web completa de negocio local, adaptada a tu sector: servicios, trabajos o proyectos, opiniones de clientes y contacto directo.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 9h18M8 21h8"/></svg></div>
+          <h3>Diseño a tu medida</h3>
+          <p>Portada, servicios, proyectos y testimonios con tus colores, tus textos y tus fotos. Se ve bien en móvil, tablet y ordenador.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></div>
+          <h3>Dominio y hosting, 1 año</h3>
+          <p>Tu dirección propia (tunegocio.es) y el alojamiento de la web incluidos el primer año. Tú solo te preocupas de tu negocio.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3>Mapa de Google</h3>
+          <p>Tu ubicación incrustada en la web para que el cliente llegue sin perderse y pueda trazar la ruta con un toque.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1v2.5c-4.9.8-11.3-4.6-11-10h2.5l1 3-2 0Z" fill="currentColor" stroke="none" opacity=".0"/><path d="M9 9.5c.4 2.3 2.2 4.1 4.5 4.5"/></svg></div>
+          <h3>Botón de WhatsApp</h3>
+          <p>Botón flotante siempre visible con mensaje prellenado: el cliente te escribe en dos toques, sin buscar tu número.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div>
+          <h3>Formulario de contacto</h3>
+          <p>Para pedir presupuesto, reservar o preguntar. Las solicitudes te llegan ordenadas, con los datos que necesitas.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>Lista para compartir</h3>
+          <p>Enlace perfecto para tu bio de Instagram, tu ficha de Google y tus tarjetas. Tu negocio, presentable en todas partes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EJEMPLO REAL -->
+  <section id="ejemplo" style="padding-top:8px">
+    <div class="wrap">
+      <div class="example reveal">
+        <p class="mono eyebrow">Ejemplo real</p>
+        <h2>Así se ve: <em class="gold">Chelonia</em>, reformas en la Costa Blanca</h2>
+        <p class="lead">Esta es la estructura que adaptamos a tu negocio. Entra, navega por ella en tu móvil y comprueba cómo se presenta un negocio local cuando la web está bien hecha.</p>
+        <ul class="example-tags">
+          <li>Portada con llamada a la acción</li>
+          <li>Servicios</li>
+          <li>Proyectos</li>
+          <li>Testimonios</li>
+          <li>Zona de actuación</li>
+          <li>Formulario de presupuesto</li>
+          <li>Botón de WhatsApp</li>
+        </ul>
+        <a class="btn btn-gold" href="https://cmcvtrader.github.io/chelonia/landing-chelonia.html" target="_blank" rel="noopener">Ver la web de Chelonia</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="mono eyebrow">Cómo funciona</p>
+        <h2>De «no tengo web» a <em class="gold">publicada</em>, en cuatro pasos</h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <p class="n">1</p>
+          <h3>Hablamos</h3>
+          <p>Me escribes por WhatsApp y me cuentas qué negocio tienes y qué quieres conseguir con la web.</p>
+        </article>
+        <article class="step reveal">
+          <p class="n">2</p>
+          <h3>Me pasas tu material</h3>
+          <p>Logo, fotos, servicios y datos de contacto. Si te falta algo, lo ordenamos juntos antes de empezar.</p>
+        </article>
+        <article class="step reveal">
+          <p class="n">3</p>
+          <h3>Diseño y revisión</h3>
+          <p>Monto tu web con la estructura del ejemplo y la revisas conmigo hasta que te represente.</p>
+        </article>
+        <article class="step reveal">
+          <p class="n">4</p>
+          <h3>Publicación</h3>
+          <p>La web queda en línea con tu dominio, lista para enlazar en Instagram y compartir con tus clientes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIO -->
+  <section id="precio" style="padding-top:8px">
+    <div class="wrap">
+      <div class="price-card reveal">
+        <div>
+          <p class="mono eyebrow">Precio cerrado</p>
+          <p class="price-big" style="margin-top:18px">199&nbsp;<small>€</small></p>
+          <p class="lead" style="margin-top:12px">Primer año completo. Sin mensualidades durante ese año.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-dark" href="https://wa.me/34635558042?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20web%20de%20199%20%E2%82%AC" data-umami-event="clic-whatsapp" target="_blank" rel="noopener">Pedir mi web por WhatsApp</a>
+          </div>
+          <p class="fineprint">La renovación del segundo año (dominio y hosting) se te confirma por escrito antes de contratar, para que sepas desde el principio cuánto costará mantenerla.</p>
+        </div>
+        <ul class="includes">
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Diseño completo adaptado a tu negocio</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Dominio propio durante un año</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Hosting durante un año</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Mapa de Google con tu ubicación</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Botón de WhatsApp con mensaje prellenado</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Formulario de contacto o presupuesto</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="#A8893A" stroke-width="2" stroke-linecap="round"/></svg></span>Secciones de servicios, proyectos y testimonios</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="mono eyebrow">Preguntas frecuentes</p>
+        <h2>Lo que todo el mundo <em class="gold">pregunta</em> antes</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>¿Qué pasa el segundo año?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Los 199&nbsp;€ cubren el diseño y el primer año de dominio y hosting. Para seguir en línea el segundo año hay que renovar dominio y hosting; el importe exacto de esa renovación se te confirma antes de contratar, sin sorpresas después.</p>
+        </details>
+        <details>
+          <summary>Ya tengo Instagram, ¿para qué quiero una web?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Instagram es prestado: el algoritmo decide quién te ve y tu perfil se parece al de todos. Tu web es tuya, aparece cuando te buscan en Google, reúne servicios, precios, mapa y contacto en un solo enlace, y da la confianza que un perfil no siempre da. Se complementan: la web va enlazada en tu bio.</p>
+        </details>
+        <details>
+          <summary>No tengo textos ni fotos, ¿puedo encargarla igual?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Sí. Me pasas lo que tengas —aunque sean las fotos de tu Instagram y una lista de servicios— y lo ordenamos. Qué material hace falta exactamente lo vemos en la primera conversación, según tu sector.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda en estar publicada?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Depende sobre todo de lo rápido que tengamos tu material (logo, fotos, textos). El plazo concreto te lo confirmo por mensaje antes de empezar, para que puedas planificarlo.</p>
+        </details>
+        <details>
+          <summary>¿El dominio queda a mi nombre?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>La web se publica con tu propio dominio, el de tu negocio. Los detalles de titularidad y gestión se concretan al contratar, y quedan claros antes de pagar nada.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pedir cambios después de publicarla?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Durante el diseño revisamos la web juntos hasta que te represente. Los cambios posteriores —nuevas fotos, servicios o precios— se acuerdan según el alcance; pregúntame por mensaje y te digo cómo lo haríamos en tu caso.</p>
+        </details>
+        <details>
+          <summary>¿Cómo pago?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>La forma de pago se acuerda directamente por mensaje al cerrar el encargo. Nada se pone en marcha sin que tengas claro el precio total y qué incluye.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="wrap reveal">
+      <p class="mono eyebrow">Empezamos cuando quieras</p>
+      <h2>Tu próximo cliente te está buscando. Que te encuentre <em class="gold">bien presentado</em>.</h2>
+      <p class="lead">Escríbeme por WhatsApp, cuéntame qué negocio tienes y te confirmo plazo y renovación antes de que decidas nada.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="https://wa.me/34635558042?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20web%20de%20199%20%E2%82%AC" data-umami-event="clic-whatsapp" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-ghost" href="https://cmcvtrader.github.io/chelonia/landing-chelonia.html" target="_blank" rel="noopener">Ver el ejemplo de Chelonia</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><strong style="color:var(--ink)">cmcvtrader</strong> · Webs para negocios locales</p><p><a href="https://cmcvtrader.github.io/cmcvtrader/blog/">Consejos para negocios locales en el blog</a></p>
+    <p>
+      <a href="https://www.instagram.com/cmcvtrader/" target="_blank" rel="noopener">Instagram @cmcvtrader</a>
+      &nbsp;·&nbsp;
+      <a href="https://cmcvtrader.github.io/chelonia/landing-chelonia.html" target="_blank" rel="noopener">Ejemplo: Chelonia</a>
+    </p>
+  </div>
+</footer>
+
+<a class="float-cta" href="https://wa.me/34635558042?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20web%20de%20199%20%E2%82%AC" data-umami-event="clic-whatsapp" target="_blank" rel="noopener" aria-label="Pedir mi web por 199 euros por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+  Mi web <span class="p">199&nbsp;€</span>
+</a>
+
+<script>
+(function(){
+  var sectors = {
+    peluqueria: {
+      url: "tupeluqueria.es",
+      kicker: "Peluquería y estética",
+      title: 'Belleza con calma, <em class="gold">resultados</em> que se notan.',
+      sub: "Reserva tu cita, conoce nuestros servicios y encuéntranos en el mapa.",
+      cta: "Reservar cita",
+      services: [["01","Corte y color"],["02","Tratamientos"],["03","Novias y eventos"]]
+    },
+    bar: {
+      url: "tubarrestaurante.es",
+      kicker: "Bar y restaurante",
+      title: 'Cocina de siempre, <em class="gold">mesa</em> siempre lista.',
+      sub: "Consulta la carta, reserva tu mesa y llega sin perderte con el mapa.",
+      cta: "Reservar mesa",
+      services: [["01","Carta y menú"],["02","Reservas"],["03","Grupos y eventos"]]
+    },
+    taller: {
+      url: "tutaller.es",
+      kicker: "Taller mecánico",
+      title: 'Tu coche en buenas manos, <em class="gold">sin sorpresas</em>.',
+      sub: "Pide presupuesto por WhatsApp y conoce todo lo que hacemos por tu coche.",
+      cta: "Pedir presupuesto",
+      services: [["01","Mantenimiento"],["02","Neumáticos"],["03","Pre-ITV"]]
+    },
+    clinica: {
+      url: "tuclinica.es",
+      kicker: "Clínica y fisioterapia",
+      title: 'Recupera tu ritmo, <em class="gold">paso a paso</em>.',
+      sub: "Conoce al equipo, los tratamientos y pide tu primera cita en dos toques.",
+      cta: "Pedir cita",
+      services: [["01","Fisioterapia"],["02","Rehabilitación"],["03","Equipo y tarifas"]]
+    }
+  };
+
+  var url = document.getElementById("mockUrl"),
+      kicker = document.getElementById("mockKicker"),
+      title = document.getElementById("mockTitle"),
+      sub = document.getElementById("mockSub"),
+      cta = document.getElementById("mockCta"),
+      services = document.getElementById("mockServices"),
+      buttons = document.querySelectorAll(".sector");
+
+  function render(key){
+    var s = sectors[key];
+    if(!s) return;
+    url.textContent = s.url;
+    kicker.textContent = s.kicker;
+    title.innerHTML = s.title;
+    sub.textContent = s.sub;
+    cta.textContent = s.cta;
+    services.innerHTML = s.services.map(function(item){
+      return "<div><span>" + item[0] + "</span>" + item[1] + "</div>";
+    }).join("");
+    buttons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-sector") === key ? "true" : "false");
+    });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){ render(b.getAttribute("data-sector")); });
+  });
+  render("peluqueria");
+
+
+})();
+</script>
+</body>
+</html>
