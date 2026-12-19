@@ -73,6 +73,32 @@ Todo el proyecto vive aquí desde el 19 de diciembre de 2026. Los repos antiguos
 
 ---
 
+## 🧰 Recursos que usamos
+
+| Recurso | Para qué |
+|---|---|
+| **GitHub** | Código y publicación: este repo es la web, GitHub Pages la sirve |
+| **Supabase** | Base de datos y login: tabla `leads` y panel privado `/admin/` |
+| **Formspree** | Aviso por correo: cada contacto y cada brief llega también por email |
+| **Umami** | Medición de visitas sin cookies y clics a WhatsApp |
+| **Cloudflare** | Imágenes hoy; dominio y hosting (Pages) en la migración prevista |
+| **Meta Business Suite** | Programación oficial de Instagram y Facebook |
+| **Hugo** | Generador del blog |
+| **WhatsApp** | Canal de cierre: todos los formularios terminan en conversación |
+
+## 💬 Lenguajes
+
+| Lenguaje | Para qué |
+|---|---|
+| **HTML** | La base de la web: estructura y contenido, como aprender a leer |
+| **CSS** | Diseño: crema/dorado, tipografía y responsive |
+| **JavaScript** | Interactividad: formularios, leads, redirecciones y medición |
+| **Python** | Automatización e IA aplicada al negocio |
+| **Markdown** | Blog, documentación y este README |
+| **SQL** | Consultas a la base de datos de leads en Supabase |
+
+---
+
 ## 🚀 Proyectos
 
 | Proyecto | Descripción |
