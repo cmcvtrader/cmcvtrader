@@ -1,40 +1,102 @@
-# CMCV Trader
+# Maximiliano Castillo · Estratega Digital
 
-Web profesional de Maximiliano Castillo (Maxi): webs para negocios locales por 199 € / 200 $ — diseño + dominio + hosting 1 año. Costa Blanca y toda España. Contacto comercial por WhatsApp: 635 55 80 42.
+<div align="center">
 
-Proyecto centralizado en este repositorio desde el 19 de diciembre de 2026. Los repos antiguos (`web199`, `h`) quedan como histórico; todo lo nuevo se publica aquí. Pastelería y calculadora son proyectos aparte y no viven en este repo.
+![Typing SVG](https://readme-typing-svg.demolab.com?font=DM+Sans&weight=600&size=22&pause=1000&color=F59E0B&center=true&vCenter=true&width=600&lines=Estratega+Digital+%7C+Marketing+%26+IA;Webs+%C2%B7+SEO+%C2%B7+Redes+sociales;Sistemas+que+convierten+visitas+en+clientes)
 
-## Estructura
+[![Web](https://img.shields.io/badge/🌐_cmcvtrader.github.io-F59E0B?style=for-the-badge&logoColor=white)](https://cmcvtrader.github.io/cmcvtrader/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/cmcvtrader/)
+[![Instagram](https://img.shields.io/badge/Instagram-E1306C?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/cmcvtrader)
+[![Twitter/X](https://img.shields.io/badge/X%2FTwitter-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/cmcvtrader)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/34635558042)
+
+</div>
+
+---
+
+## 🧠 Un estratega, no una agencia
+
+> *"No hago webs simples. Construyo sistemas rentables."*
+
+Ayudo a negocios locales y marcas personales a crecer en digital: **web, SEO, redes sociales y automatización** trabajando como un solo sistema, donde cada clic tiene un propósito — convertir visitantes en clientes. Trabajo 1:1, trato directo, desde Orihuela Costa para toda España.
+
+La web de **199 €** es la puerta de entrada, no el nicho: un recurso para que un negocio arranque bien, dentro de una estrategia más amplia.
+
+---
+
+## 🎯 Servicios
+
+| | Servicio | Qué consigues |
+|---|---|---|
+| 💻 | **Webs & Landing Pages** | Web profesional por 199 € / 200 $ — diseño + dominio + hosting 1 año, pensada para captar leads |
+| 🔍 | **SEO** | Que Google te encuentre: auditoría, estructura, metadatos, perfil de negocio y contenido que posiciona |
+| ✦ | **Redes Sociales** | Alta y puesta a punto de perfiles, identidad visual y contenido con estrategia, no por rellenar |
+| ⚡ | **Embudos de Venta** | Recorridos que guían al cliente desde el primer clic hasta el WhatsApp |
+| 🤖 | **Automatización con IA** | Sistemas que captan, guardan y siguen leads mientras tú trabajas |
+
+---
+
+## ⚡ Stack & Herramientas
+
+<div align="center">
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-181717?style=flat-square&logo=github&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![ChatGPT](https://img.shields.io/badge/ChatGPT-74aa9c?style=flat-square&logo=openai&logoColor=white)
+
+</div>
+
+---
+
+## 🗂️ Este repositorio
+
+Todo el proyecto vive aquí desde el 19 de diciembre de 2026. Los repos antiguos (`web199`, `h`) quedan como histórico; pastelería y calculadora son proyectos aparte.
 
 | Ruta | Qué es |
 |---|---|
-| `/` (`index.html`, `proyecto.html`, `sobre-mi.html`) | Web principal |
+| `/` | Web principal |
 | `/landing/` | Landing de la oferta web 199 € |
-| `/blog/` | Blog para negocios locales (5 entradas) |
-| `/brief/` | Formulario de brief: recoge datos del cliente y abre WhatsApp con las respuestas |
-| `/go/ig/`, `/go/x/`, `/go/fb/`, `/go/in/` | Enlaces cortos de las bios de Instagram, X, Facebook y LinkedIn; redirigen a la landing con UTM |
-| `/admin/` | Panel privado de leads (login Supabase, `noindex`, sin enlaces públicos) |
+| `/blog/` | Blog para negocios locales |
+| `/brief/` | Formulario de brief: recoge datos del cliente y abre WhatsApp |
+| `/go/ig/` `/go/x/` `/go/fb/` `/go/in/` | Enlaces cortos de las bios, con UTM |
+| `/admin/` | Panel privado de leads (Supabase, `noindex`) |
 
-Publicado hoy en GitHub Pages: https://cmcvtrader.github.io/cmcvtrader/
-Dominio propio en decisión: `cmcvtrader.es` (DonDominio) y/o `cmcvtrader.com` (Cloudflare), hosting previsto Cloudflare Pages.
+- **Leads**: Supabase, tabla `leads` — nombre, email, empresa, reto, estado, origen.
+- **Medición**: Umami Cloud sin cookies, evento `clic-whatsapp`. Enlaces externos siempre con UTM.
+- **Blog**: salida generada de Hugo; si se regenera, revisar ajustes manuales (SEO, Umami, iconos).
+- **Pendiente**: dominio propio (`cmcvtrader.es` / `.com`) en Cloudflare Pages con Search Console.
 
-## Stack
+---
 
-- HTML/CSS/JS estático, sin build. El blog es salida generada de Hugo: si se regenera desde la fuente local, revisar que no se pierdan los ajustes manuales (SEO, Umami, iconos).
-- **Leads**: Supabase (proyecto cmcvtrader's Project), tabla `leads` — nombre, email, empresa, reto, estado, origen. Se revisan en `/admin/` con el usuario de Supabase Auth.
-- **Medición**: Umami Cloud (UE, sin cookies) en las páginas públicas, con evento `clic-whatsapp`. Nada de tracker en `/admin/` ni en `/go/`.
-- **Enlaces externos**: siempre con UTM (`utm_source` plataforma, `utm_medium` formato, `utm_campaign` web199 o tema del artículo). Sin UTM en enlaces internos.
+## 🚀 Proyectos
 
-## Reglas de contenido
+| Proyecto | Descripción |
+|---|---|
+| [🌐 CMCV Trader](https://cmcvtrader.github.io/cmcvtrader/) | Web, landing, blog y captación de leads en un solo sistema |
+| [🏠 Grupo Chelonia](https://grupochelonia.com) | Reformas de cocinas y baños en Orihuela Costa — web y auditoría SEO |
+| 🍰 Obrador App | Gestión de pedidos para pastelería con agenda, finanzas y WhatsApp |
 
-- Diseño crema/dorado; alternar piezas claras, invertidas oscuras y foto con velo. Nada monocromático.
-- No vivir solo del 199: pilares de autoridad digital, internet/conectividad sin nombrar DIGI, negocio local, emprendimiento y tecnología Venezuela–España (solo buenas noticias de tecnología y oportunidad, nada de política). La oferta, una de cada tres piezas.
-- Cada entrada del blog lleva imagen de portada y lanzamiento el mismo día en X, Instagram y LinkedIn a distintas horas, sin ráfagas.
-- Instagram/Facebook (@cmcvtrader y página CMCV MKT) se programa siempre por Meta Business Suite; @cmaximiliano comparte para llevar tráfico.
-- Nada de venta se publica sin OK de Maxi pieza a pieza. Siempre con imagen.
+---
 
-## Pendiente
+## 📫 ¿Hablamos de tu proyecto?
 
-- Comprar dominio y migrar a Cloudflare Pages con Search Console y sitemap único.
-- Que el formulario de brief guarde también el lead en Supabase, además de abrir WhatsApp.
-- Google Ads solo después de medir con Umami y con OK de presupuesto.
+Cuéntame qué necesita tu negocio — web, SEO, redes o todo junto — y te digo el siguiente paso, sin humo.
+
+<div align="center">
+
+[![WhatsApp](https://img.shields.io/badge/📩_Escríbeme_por_WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/34635558042?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20mi%20negocio)
+
+*Sin compromiso · Trato directo · Respuesta en menos de 24h*
+
+</div>
+
+---
+
+<div align="center">
+<sub>© 2026 · Maximiliano Castillo · Activos digitales de alto rendimiento</sub>
+</div>
