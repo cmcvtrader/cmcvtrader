@@ -68,7 +68,7 @@ Todo el proyecto vive aquí desde el 19 de diciembre de 2026. Los repos antiguos
 
 - **Leads**: Supabase, tabla `leads` — nombre, email, empresa, reto, estado, origen.
 - **Medición**: Umami Cloud sin cookies, evento `clic-whatsapp`. Enlaces externos siempre con UTM.
-- **Blog**: salida generada de Hugo; si se regenera, revisar ajustes manuales (SEO, Umami, iconos).
+- **Blog**: HTML estático con plantilla propia; cada entrada nueva se publica como carpeta en `blog/posts/`.
 - **Pendiente**: dominio propio (`cmcvtrader.es` / `.com`) en Cloudflare Pages con Search Console.
 
 ---
@@ -83,7 +83,6 @@ Todo el proyecto vive aquí desde el 19 de diciembre de 2026. Los repos antiguos
 | **Umami** | Medición de visitas sin cookies y clics a WhatsApp |
 | **Cloudflare** | Imágenes hoy; dominio y hosting (Pages) en la migración prevista |
 | **Meta Business Suite** | Programación oficial de Instagram y Facebook |
-| **Hugo** | Generador del blog |
 | **WhatsApp** | Canal de cierre: todos los formularios terminan en conversación |
 
 ## 💬 Lenguajes
