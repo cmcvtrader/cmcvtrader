@@ -1125,49 +1125,7 @@
             }
         }
 
-        /* ══ CRM PANEL ══════════════════════════════════════════════════════ */
-        #crm-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); backdrop-filter:blur(8px); z-index:9000; align-items:center; justify-content:center; }
-        #crm-overlay.open { display:flex; }
-        #crm-panel { background:var(--marble); border-radius:20px; width:min(96vw,1080px); max-height:90vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 32px 80px rgba(0,0,0,0.25); }
-        #crm-bar { display:flex; align-items:center; justify-content:space-between; padding:20px 28px; border-bottom:1px solid var(--concrete); flex-shrink:0; }
-        #crm-bar h2 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--ink); }
-        #crm-bar h2 em { color:var(--gold); font-style:italic; }
-        #crm-close { background:none; border:none; cursor:pointer; font-size:1.4rem; color:var(--ink); opacity:0.5; transition:opacity 0.2s; padding:4px 8px; }
-        #crm-close:hover { opacity:1; }
-        #crm-stats { display:flex; gap:12px; padding:16px 28px; border-bottom:1px solid var(--concrete); flex-shrink:0; flex-wrap:wrap; }
-        .crm-stat { display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:500; color:var(--ink); background:#fff; border:1px solid var(--concrete); padding:6px 14px; border-radius:100px; }
-        .crm-stat-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
-        #crm-body { overflow-y:auto; padding:20px 28px 28px; flex:1; }
-        #crm-table { width:100%; border-collapse:collapse; font-size:0.88rem; }
-        #crm-table th { text-align:left; padding:10px 14px; font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); opacity:0.45; border-bottom:2px solid var(--concrete); white-space:nowrap; }
-        #crm-table td { padding:14px; border-bottom:1px solid var(--concrete); vertical-align:middle; color:var(--ink); }
-        #crm-table tr:hover td { background:rgba(245,158,11,0.04); }
-        #crm-table tr:last-child td { border-bottom:none; }
-        .crm-name { font-weight:600; font-size:0.92rem; }
-        .crm-empresa { font-size:0.8rem; color:var(--ink); opacity:0.6; margin-top:2px; }
-        .crm-email { font-size:0.82rem; color:var(--ink); opacity:0.7; }
-        .crm-reto { font-size:0.82rem; color:var(--ink); opacity:0.7; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-        .crm-date { font-size:0.78rem; color:var(--ink); opacity:0.5; white-space:nowrap; }
-        .crm-status { padding:5px 10px; border-radius:6px; font-size:0.75rem; font-weight:600; letter-spacing:0.05em; border:none; cursor:pointer; font-family:'Outfit',sans-serif; outline:none; transition:all 0.2s; }
-        .crm-status[data-v="nuevo"]      { background:rgba(245,158,11,0.12); color:#b45309; }
-        .crm-status[data-v="contactado"] { background:rgba(132,204,22,0.12); color:var(--olive); }
-        .crm-status[data-v="propuesta"]  { background:rgba(59,130,246,0.12); color:#1d4ed8; }
-        .crm-status[data-v="cerrado"]    { background:rgba(41,37,36,0.08);   color:var(--ink); }
-        .crm-empty { text-align:center; padding:48px 20px; color:var(--ink); opacity:0.4; font-size:0.95rem; }
-        #crm-login { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:48px 32px; gap:16px; }
-        #crm-login h3 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--ink); }
-        #crm-login p { font-size:0.88rem; color:var(--ink); opacity:0.55; }
-        #crm-pwd-input { width:100%; max-width:320px; padding:13px 16px; border:1px solid var(--concrete); border-radius:10px; font-family:'Outfit',sans-serif; font-size:0.98rem; color:var(--ink); outline:none; transition:border-color 0.2s; background:#fff; }
-        #crm-pwd-input:focus { border-color:var(--gold); }
-        #crm-pwd-btn { background:var(--ink); color:#fff; border:none; padding:13px 32px; border-radius:10px; font-family:'Outfit',sans-serif; font-size:0.9rem; font-weight:600; cursor:pointer; transition:background 0.2s; }
-        #crm-pwd-btn:hover { background:var(--gold); }
-        #crm-pwd-err { font-size:0.82rem; color:#ef4444; display:none; }
-        @media(max-width:700px) {
-            #crm-table th:nth-child(4), #crm-table td:nth-child(4) { display:none; }
-            #crm-panel { border-radius:16px 16px 0 0; max-height:92vh; position:fixed; bottom:0; left:0; right:0; width:100%; border-radius:20px 20px 0 0; }
-        }
-
-    </style>
+        </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2f47d8c5-e01f-4c25-9ca4-a27578224e11"></script>
 </head>
 
@@ -1456,7 +1414,7 @@
             <div class="footer-logo">Maximiliano <em>Castillo</em></div>
             <div style="text-align: center;">
                 <p class="footer-copy" style="margin-bottom: 8px;">© 2026 · Activos digitales de alto rendimiento</p><p style="margin-bottom:8px;font-size:0.85rem;line-height:1.6;"><a href="https://cmcvtrader.github.io/web199/" style="color:var(--gold);text-decoration:none;font-weight:700;">Tu web profesional por 199 €</a> · <a href="https://cmcvtrader.github.io/h/" style="color:var(--gold);text-decoration:none;font-weight:700;">Blog de marketing digital para negocios locales</a></p>
-                <a href="#admin" style="color: var(--gold); text-decoration: none; font-size: 0.75rem; font-weight: 700; opacity: 0.2; transition: opacity 0.3s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.2">CRM Login</a>
+                
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:16px;">
                 <!-- Social icons -->
@@ -1505,56 +1463,13 @@
             </div>
         </div>
     </footer>
-    <!-- ══ CRM LEADS PANEL ═══════════════════════════════════════════════════ -->
-    <div id="crm-overlay">
-        <div id="crm-panel">
-            <div id="crm-bar">
-                <h2>Panel <em>Leads</em></h2>
-                <div style="display:flex;align-items:center;gap:12px;">
-                    <span id="crm-refresh-btn" title="Actualizar" style="cursor:pointer;font-size:1.1rem;opacity:0.5;transition:opacity 0.2s;" onmouseenter="this.style.opacity=1" onmouseleave="this.style.opacity=0.5" onclick="CRM.cargar()">🔄</span>
-                    <button id="crm-close" onclick="CRM.cerrar()">✕</button>
-                </div>
-            </div>
-            <!-- Login screen -->
-            <div id="crm-login">
-                <h3>Acceso Privado</h3>
-                <p>Usa tu email y contraseña de Supabase.</p>
-                <input id="crm-email-input" type="email" placeholder="tu@email.com" style="width:100%;max-width:320px;padding:13px 16px;border:1px solid var(--concrete);border-radius:10px;font-family:'Outfit',sans-serif;font-size:0.98rem;color:var(--ink);outline:none;background:#fff;margin-bottom:0;" onkeydown="if(event.key==='Enter') document.getElementById('crm-pwd-input').focus()">
-                <input id="crm-pwd-input" type="password" placeholder="Contraseña…" onkeydown="if(event.key==='Enter') CRM.login()">
-                <button id="crm-pwd-btn" onclick="CRM.login()">Entrar →</button>
-                <span id="crm-pwd-err">Email o contraseña incorrectos</span>
-            </div>
-            <!-- Data screen (hidden until login) -->
-            <div id="crm-data" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
-                <div id="crm-stats"></div>
-                <div id="crm-body">
-                    <table id="crm-table">
-                        <thead>
-                            <tr>
-                                <th>Contacto</th>
-                                <th>Email</th>
-                                <th>Reto</th>
-                                <th>Fecha</th>
-                                <th>Estado</th>
-                            </tr>
-                        </thead>
-                        <tbody id="crm-tbody"></tbody>
-                    </table>
-                    <p id="crm-empty" class="crm-empty" style="display:none;">Sin leads todavía. Cuando alguien rellene el formulario aparecerá aquí.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    
-    <!-- Global: CRM + Supabase (no defer, must be globally accessible) -->
+    <!-- Supabase: cliente para guardar leads del formulario de contacto -->
     <script>
-        // ══ CRM MODULE — Supabase Auth ═══════════════════════════════════════════════
+        // ══ Supabase: guardar leads del formulario de contacto ═══════════════════════
         const SUPA_URL = 'https://ulgzpjvpmamecsbyyldn.supabase.co';
         const SUPA_KEY = 'sb_publishable_MWP2a1Kh65mYHCn5C1KWOA_Y4R5Eo7V';
 
-        // Lazy-load supabase-js only when CRM panel is first opened
+        // Lazy-load supabase-js solo al enviar el formulario
         let _supa = null;
         async function getSupaClient() {
             if (_supa) return _supa;
@@ -1568,181 +1483,7 @@
             return _supa;
         }
 
-        const ESTADOS = {
-            nuevo:      { label: '🟡 Nuevo',      v: 'nuevo' },
-            contactado: { label: '🟢 Contactado', v: 'contactado' },
-            propuesta:  { label: '📄 Propuesta',  v: 'propuesta' },
-            cerrado:    { label: '✅ Cerrado',     v: 'cerrado' }
-        };
-
-        const CRM = {
-            async abrir() {
-                document.getElementById('crm-overlay').classList.add('open');
-                try {
-                    const client = await getSupaClient();
-                    const { data } = await client.auth.getSession();
-                    if (data && data.session) {
-                        this._showData();
-                        this.cargar();
-                    } else {
-                        document.getElementById('crm-login').style.display = 'flex';
-                        document.getElementById('crm-data').style.display  = 'none';
-                    }
-                } catch(e) {
-                    document.getElementById('crm-login').style.display = 'flex';
-                }
-            },
-
-            cerrar() {
-                document.getElementById('crm-overlay').classList.remove('open');
-            },
-
-            async login() {
-                const email = document.getElementById('crm-email-input').value.trim();
-                const pwd   = document.getElementById('crm-pwd-input').value;
-                const err   = document.getElementById('crm-pwd-err');
-                const btn   = document.getElementById('crm-pwd-btn');
-
-                btn.textContent = 'Verificando...'; btn.disabled = true;
-
-                const client = await getSupaClient();
-                const { error } = await client.auth.signInWithPassword({ email, password: pwd });
-
-                btn.textContent = 'Entrar →'; btn.disabled = false;
-
-                if (error) {
-                    console.error('Login error:', error.message);
-                    err.style.display = 'block';
-                    document.getElementById('crm-pwd-input').style.borderColor = '#ef4444';
-                    setTimeout(() => {
-                        err.style.display = 'none';
-                        document.getElementById('crm-pwd-input').style.borderColor = '';
-                    }, 3000);
-                } else {
-                    console.log('✅ Login OK');
-                    err.style.display = 'none';
-                    this._showData();
-                    await this.cargar();
-                }
-            },
-
-            async logout() {
-                const cl = await getSupaClient(); await cl.auth.signOut();
-                document.getElementById('crm-data').style.display  = 'none';
-                document.getElementById('crm-login').style.display = 'flex';
-                document.getElementById('crm-email-input').value   = '';
-                document.getElementById('crm-pwd-input').value     = '';
-            },
-
-            _showData() {
-                document.getElementById('crm-login').style.display = 'none';
-                document.getElementById('crm-data').style.display  = 'flex';
-                // Add logout button if not present
-                if (!document.getElementById('crm-logout')) {
-                    const btn = document.createElement('button');
-                    btn.id        = 'crm-logout';
-                    btn.textContent = 'Cerrar sesión';
-                    btn.style.cssText = 'background:none;border:1px solid var(--concrete);border-radius:8px;padding:6px 14px;font-family:Outfit,sans-serif;font-size:0.78rem;color:var(--ink);opacity:0.6;cursor:pointer;transition:all 0.2s;';
-                    btn.onmouseenter = () => btn.style.opacity = '1';
-                    btn.onmouseleave = () => btn.style.opacity = '0.6';
-                    btn.onclick = () => CRM.logout();
-                    document.getElementById('crm-bar').querySelector('div').prepend(btn);
-                }
-            },
-
-            async cargar() {
-                const tbody = document.getElementById('crm-tbody');
-                const empty = document.getElementById('crm-empty');
-                tbody.innerHTML = '<tr><td colspan="5" class="crm-empty">Cargando...</td></tr>';
-
-                const sc = await getSupaClient();
-                const { data: leads, error } = await sc
-                    .from('leads')
-                    .select('*')
-                    .order('created_at', { ascending: false })
-                    .limit(200);
-
-                if (error) {
-                    console.error('CRM cargar error:', error);
-                    tbody.innerHTML = `<tr><td colspan="5" class="crm-empty" style="color:#ef4444">
-                        ⚠️ Error cargando leads: ${error.message}<br>
-                        <small style="opacity:0.7">Verifica las políticas RLS en Supabase</small>
-                    </td></tr>`;
-                    return;
-                }
-
-                tbody.innerHTML = '';
-                if (!leads || !leads.length) {
-                    empty.style.display = 'block';
-                    this.renderStats([]);
-                    return;
-                }
-                empty.style.display = 'none';
-
-                leads.forEach(l => {
-                    const fecha = l.created_at
-                        ? new Date(l.created_at).toLocaleDateString('es-ES', { day:'2-digit', month:'short', year:'numeric' })
-                        : '—';
-                    const estado = l.estado || 'nuevo';
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>
-                            <div class="crm-name">${this.esc(l.nombre)}</div>
-                            <div class="crm-empresa">${this.esc(l.empresa || '—')}</div>
-                        </td>
-                        <td class="crm-email">
-                            <a href="mailto:${this.esc(l.email)}" style="color:inherit;text-decoration:none;">${this.esc(l.email)}</a>
-                        </td>
-                        <td class="crm-reto" title="${this.esc(l.reto || '')}">${this.esc(l.reto || '—')}</td>
-                        <td class="crm-date">${fecha}</td>
-                        <td>
-                            <select class="crm-status" data-id="${l.id}" data-v="${estado}" onchange="CRM.cambiarEstado(this)">
-                                ${Object.values(ESTADOS).map(s =>
-                                    `<option value="${s.v}" ${s.v===estado?'selected':''}>${s.label}</option>`
-                                ).join('')}
-                            </select>
-                        </td>`;
-                    tbody.appendChild(tr);
-                });
-                this.renderStats(leads);
-            },
-
-            renderStats(leads) {
-                const counts = { nuevo:0, contactado:0, propuesta:0, cerrado:0 };
-                leads.forEach(l => { const e = l.estado||'nuevo'; if(counts[e]!==undefined) counts[e]++; });
-                const colors = { nuevo:'#f59e0b', contactado:'#84cc16', propuesta:'#3b82f6', cerrado:'#292524' };
-                document.getElementById('crm-stats').innerHTML =
-                    `<div class="crm-stat"><span class="crm-stat-dot" style="background:#292524"></span>Total: <strong>${leads.length}</strong></div>` +
-                    Object.entries(counts).map(([k,v]) =>
-                        `<div class="crm-stat"><span class="crm-stat-dot" style="background:${colors[k]}"></span>${ESTADOS[k].label}: <strong>${v}</strong></div>`
-                    ).join('');
-            },
-
-            async cambiarEstado(sel) {
-                const id     = sel.dataset.id;
-                const estado = sel.value;
-                sel.setAttribute('data-v', estado);
-                const sc2 = await getSupaClient();
-                const { error } = await sc2
-                    .from('leads')
-                    .update({ estado })
-                    .eq('id', id);
-                if (error) console.error('Error actualizando estado:', error.message);
-            },
-
-            esc(str) {
-                return String(str || '').replace(/[&<>"']/g, c =>
-                    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-            }
-        };
-
-        // Open CRM on URL hash #admin
-        function checkHash() {
-            if (location.hash === '#admin') CRM.abrir();
-        }
-        window.addEventListener('hashchange', checkHash);
-        checkHash();
-    </script>
+        </script>
 
     <!-- Deferred: GSAP animations + form + nav (runs after DOM ready) -->
     <script defer>
