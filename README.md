@@ -84,6 +84,7 @@ Todo el proyecto vive aquí desde el 19 de diciembre de 2026. Los repos antiguos
 | **Cloudflare** | Imágenes hoy; dominio y hosting (Pages) en la migración prevista |
 | **Meta Business Suite** | Programación oficial de Instagram y Facebook |
 | **WhatsApp** | Canal de cierre: todos los formularios terminan en conversación |
+| ~~Hugo~~ | Se usó para generar el blog y se abandonó: poco práctico para nuestro ritmo; hoy HTML estático con plantilla propia |
 
 ## 💬 Lenguajes
 
