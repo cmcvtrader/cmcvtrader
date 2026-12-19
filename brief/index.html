@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief para tu web profesional | CMCV Trader</title>
+<meta name="description" content="Cuéntame tu negocio en 2 minutos y te preparo tu web profesional por 199 €: diseño, dominio y hosting un año incluidos.">
+<link rel="canonical" href="https://cmcvtrader.github.io/cmcvtrader/brief/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2f47d8c5-e01f-4c25-9ca4-a27578224e11"></script>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f8f7f4;color:#1a1a1a}
+main{max-width:640px;margin:0 auto;padding:48px 24px}
+h1{font-family:Georgia,serif;font-size:2.4rem;line-height:1.1}
+.gold{color:#c9a84c}
+label{display:block;margin:20px 0 6px;font-weight:600}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font:inherit;box-sizing:border-box;background:#fff}
+button{margin-top:28px;width:100%;padding:16px;border:0;border-radius:999px;background:#c9a84c;color:#1a1a1a;font-weight:800;font-size:1.05rem;cursor:pointer}
+small{color:#8a857a}
+</style>
+</head>
+<body>
+<main>
+<p class="gold"><strong>CMCV TRADER</strong></p>
+<h1>Brief para tu web profesional</h1>
+<p>Cuéntame tu negocio en 2 minutos. Al enviar, se abre WhatsApp con tus respuestas listas para mandármelas.</p>
+<form id="brief">
+<label>Nombre de tu negocio</label>
+<input name="negocio" required>
+<label>¿A qué se dedica?</label>
+<input name="sector" required placeholder="Peluquería, reformas, restaurante…">
+<label>Ciudad / zona</label>
+<input name="zona" required>
+<label>¿Qué quieres que haga la web?</label>
+<select name="objetivo">
+<option>Que me escriban por WhatsApp</option>
+<option>Que me llamen</option>
+<option>Que reserven cita</option>
+<option>Mostrar mis trabajos</option>
+</select>
+<label>¿Tienes Instagram o web actual?</label>
+<input name="actual" placeholder="@tunegocio">
+<label>Algo más que deba saber</label>
+<textarea name="extra" rows="3"></textarea>
+<button type="submit" data-umami-event="clic-whatsapp">Enviar brief por WhatsApp</button>
+<p><small>Web profesional por 199 €: diseño, dominio y hosting un año incluidos.</small></p>
+</form>
+</main>
+<script>
+document.getElementById('brief').addEventListener('submit',function(e){
+e.preventDefault();
+var d=new FormData(e.target);
+var t='Hola, quiero mi web de 199 €.%0A%0ANegocio: '+encodeURIComponent(d.get('negocio'))+'%0ASector: '+encodeURIComponent(d.get('sector'))+'%0AZona: '+encodeURIComponent(d.get('zona'))+'%0AObjetivo: '+encodeURIComponent(d.get('objetivo'))+'%0AInstagram/web actual: '+encodeURIComponent(d.get('actual')||'-')+'%0AExtra: '+encodeURIComponent(d.get('extra')||'-');
+window.open('https://wa.me/34635558042?text='+t,'_blank');
+});
+</script>
+</body>
+</html>
