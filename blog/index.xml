@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>CMCV Trader | Blog</title>
+    <link>https://cmcvtrader.github.io/cmcvtrader/blog/</link>
+    <description>Recent content on CMCV Trader | Blog</description>
+    <generator>Hugo</generator>
+    <language>es-es</language>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0100</lastBuildDate>
+    <atom:link href="https://cmcvtrader.github.io/cmcvtrader/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item> <title>Venezuela y España: dos mercados que se digitalizan, una oportunidad para tu negocio</title> <link>https://cmcvtrader.github.io/cmcvtrader/blog/posts/venezuela-y-espana-dos-mercados-que-se-digitalizan/</link> <pubDate>Fri, 18 Dec 2026 00:00:00 +0100</pubDate> <guid>https://cmcvtrader.github.io/cmcvtrader/blog/posts/venezuela-y-espana-dos-mercados-que-se-digitalizan/</guid> <description>Hay dos países en mi vida: Venezuela, donde nací, y España, donde vivo y trabajo. Y en los dos está pasando lo mismo: los negocios se están digitalizando a toda velocidad. Para quien vende servicios en línea, eso no es una noticia más. Es una oportunidad.</description> </item> <item> <title>HTML y Python: los dos idiomas que tu negocio debería hablar</title> <link>https://cmcvtrader.github.io/cmcvtrader/blog/posts/html-y-python-idiomas-que-tu-negocio-deberia-hablar/</link> <pubDate>Thu, 17 Dec 2026 00:00:00 +0100</pubDate> <guid>https://cmcvtrader.github.io/cmcvtrader/blog/posts/html-y-python-idiomas-que-tu-negocio-deberia-hablar/</guid> <description>Aprender a leer cambió el mundo. Hoy hay otra alfabetización: la digital. Y tiene dos idiomas base que todo negocio debería, al menos, entender.</description> </item><item> <title>Ya tengo Instagram, ¿para qué quiero una web?</title> <link>https://cmcvtrader.github.io/cmcvtrader/blog/posts/ya-tengo-instagram-para-que-quiero-una-web/</link> <pubDate>Thu, 17 Dec 2026 00:00:00 +0100</pubDate> <guid>https://cmcvtrader.github.io/cmcvtrader/blog/posts/ya-tengo-instagram-para-que-quiero-una-web/</guid> <description>Instagram te da visibilidad, pero tu negocio no es tuyo ahí. Qué te da una web propia que una red social no puede darte, y cuánto cuesta tenerla.</description> </item> <item>
+      <title>La odisea del Mac mini 2011: Pánico, USB muertos y resurrección</title>
+      <link>https://cmcvtrader.github.io/cmcvtrader/blog/posts/odisea-mac-mini-2011/</link>
+      <pubDate>Fri, 17 Apr 2026 22:00:00 +0200</pubDate>
+      <guid>https://cmcvtrader.github.io/cmcvtrader/blog/posts/odisea-mac-mini-2011/</guid>
+      <description>Una historia de ambición técnica que casi termina en desastre. Cómo un Mac mini veterano pasó de ser una gran compra a un pisapapeles de aluminio, y cómo logré rescatarlo.</description>
+    </item>
+    <item>
+      <title>Odisea estática: Cómo integré Hugo en mi web (y los errores que casi me hacen desistir)</title>
+      <link>https://cmcvtrader.github.io/cmcvtrader/blog/posts/como-monte-este-blog-en-hugo/</link>
+      <pubDate>Sun, 29 Mar 2026 00:00:00 +0000</pubDate>
+      <guid>https://cmcvtrader.github.io/cmcvtrader/blog/posts/como-monte-este-blog-en-hugo/</guid>
+      <description>&lt;p&gt;Como Estratega Digital, mi trabajo es optimizar los ecosistemas de venta de mis clientes para que funcionen como máquinas de reloj suizo. Pero cuando decidí montar mi propio blog usando &lt;strong&gt;Hugo&lt;/strong&gt; (un generador de sitios estáticos ultrarrápido), me di cuenta de que hasta los estrategas necesitamos ensuciarnos las manos con el código de vez en cuando.&lt;/p&gt;&#xA;&lt;p&gt;El objetivo era claro: quería un blog que cargara en milisegundos, alojado de forma gratuita y que mantuviera mi diseño premium con animaciones GSAP, todo integrado dentro de mi web principal en GitHub Pages.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
