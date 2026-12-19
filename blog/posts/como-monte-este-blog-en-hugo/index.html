@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odisea estática: Cómo integré Hugo en mi web (y los errores que casi me hacen desistir) | CMCV Trader</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <style>
+        :root {
+            --marble-white: #fafaf9;
+            --concrete: #e7e5e4;
+            --gold: #f59e0b;
+            --sage-green: #84cc16;
+            --text-dark: #292524;
+            --pad: clamp(20px, 5vw, 48px);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: var(--marble-white); 
+            color: var(--text-dark); 
+            overflow-x: hidden; 
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+         
+        #navbar { 
+            position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; 
+            width: min(900px, calc(100% - 32px)); display: flex; align-items: center; 
+            justify-content: space-between; padding: 14px 24px; 
+            background: rgba(250, 250, 249, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--concrete); border-radius: 100px; 
+            box-shadow: 0 8px 32px rgba(41, 37, 36, 0.08); 
+        }
+
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.2rem; color: var(--text-dark); text-decoration: none; }
+        .nav-logo em { color: var(--gold); font-style: italic; }
+
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dark); text-decoration: none; opacity: 0.6; transition: 0.3s; }
+        .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+        .nav-cta { font-size: 0.8rem; font-weight: 700; color: white; background: var(--text-dark); padding: 12px 24px; border-radius: 100px; text-decoration: none; transition: 0.3s; }
+        .nav-cta:hover { background: var(--gold); transform: translateY(-2px); }
+
+         
+        .hero { min-height: 100svh; display: flex; align-items: center; position: relative; overflow: hidden; background: #000; padding: 0 var(--pad); }
+        .hero-bg-img { 
+            position: absolute; inset: 0; 
+            background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2400&q=85'); 
+            background-size: cover; background-position: center; opacity: 0.55; 
+        }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8)); z-index: 1; }
+
+         
+        .btn-primary { background: var(--gold); color: white; padding: 18px 36px; border-radius: 100px; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; display: inline-flex; transition: 0.3s; border: none; cursor: pointer; }
+        .btn-primary:hover { background: #d97706; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3); }
+
+         
+        footer { background: var(--text-dark); color: white; padding: 100px var(--pad) 40px; margin-top: 0; text-align: center; }
+        
+        .footer-nav { list-style: none; display: flex; justify-content: center; gap: 30px; margin-bottom: 40px; }
+        .footer-nav a { color: white; text-decoration: none; opacity: 0.7; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; transition: 0.3s; }
+        .footer-nav a:hover { opacity: 1; color: var(--gold); }
+
+        .social-icons { display: flex; justify-content: center; gap: 16px; margin-bottom: 32px; }
+        .social-icons a { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s; }
+        .social-icons a:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-3px); }
+        .social-icon { width: 20px; height: 20px; fill: currentColor; }
+
+        @media (max-width: 768px) {
+        .nav-links { display: none; }
+        #navbar { padding: 10px 16px; }
+        .footer-nav { flex-direction: column; gap: 15px; }
+        .social-icons { flex-wrap: wrap; }
+        
+         
+        .hero { min-height: 50svh !important; padding-top: 120px !important; padding-bottom: 40px !important; }
+        .hero h1 { font-size: 2.5rem !important; margin-bottom: 15px !important; }
+        .hero-content p { margin-bottom: 30px !important; font-size: 1rem !important; }
+    }
+    </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2f47d8c5-e01f-4c25-9ca4-a27578224e11"></script>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="/cmcvtrader/" class="nav-logo">Maximiliano <em>Castillo</em></a>
+        <ul class="nav-links">
+            <li><a href="/cmcvtrader/#especialidad">Especialidad</a></li>
+            <li><a href="/cmcvtrader/#metodo">Método</a></li>
+            <li><a href="/cmcvtrader/blog/">Blog</a></li>
+        </ul>
+        <a href="/cmcvtrader/#contacto" class="nav-cta">Contacto →</a>
+    </nav>
+
+    <main>
+        
+<style>
+     
+    .post-body { font-size: 1.15rem; line-height: 1.8; color: var(--text-dark); }
+    .post-body h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; margin: 2em 0 0.8em; color: var(--text-dark); line-height: 1.2; }
+    .post-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin: 1.5em 0 0.8em; color: var(--text-dark); }
+    .post-body p { margin-bottom: 1.5em; font-weight: 300; }
+    .post-body strong { font-weight: 700; color: var(--text-dark); }
+    .post-body a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); transition: 0.3s; }
+    .post-body a:hover { color: var(--sage-green); border-color: var(--sage-green); }
+    .post-body blockquote { border-left: 4px solid var(--gold); padding: 15px 25px; margin: 2em 0; font-style: italic; background: rgba(231, 229, 228, 0.4); border-radius: 0 12px 12px 0; font-size: 1.2rem; }
+    .post-body ul, .post-body ol { margin-bottom: 1.5em; padding-left: 2em; font-weight: 300; }
+    .post-body li { margin-bottom: 0.5em; }
+</style>
+
+<article class="section-pad container" style="margin-top: 120px; max-width: 800px; position: relative; z-index: 20;">
+    <div style="margin-bottom: 50px; text-align: center;">
+        <a href="/cmcvtrader/blog/" style="color: var(--gold); text-decoration: none; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;">← Volver al inicio</a>
+        
+        <h1 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); margin: 20px 0; color: var(--text-dark); line-height: 1.1;">
+            Odisea estática: Cómo integré Hugo en mi web (y los errores que casi me hacen desistir)
+        </h1>
+        
+        <div style="font-size: 0.95rem; opacity: 0.7; font-weight: 600; color: var(--text-dark);">
+            📅 29/03/2026 &nbsp;·&nbsp; ⏱️ 3 min de lectura
+        </div>
+    </div>
+
+    <div class="post-body">
+        <p>Como Estratega Digital, mi trabajo es optimizar los ecosistemas de venta de mis clientes para que funcionen como máquinas de reloj suizo. Pero cuando decidí montar mi propio blog usando <strong>Hugo</strong> (un generador de sitios estáticos ultrarrápido), me di cuenta de que hasta los estrategas necesitamos ensuciarnos las manos con el código de vez en cuando.</p>
+<p>El objetivo era claro: quería un blog que cargara en milisegundos, alojado de forma gratuita y que mantuviera mi diseño premium con animaciones GSAP, todo integrado dentro de mi web principal en GitHub Pages.</p>
+<p>Sonaba fácil. La realidad fue otra.</p>
+<p>Aquí te comparto los grandes errores que cometí en el proceso y cómo logré superarlos, por si estás pensando en montar tu propio ecosistema con Hugo.</p>
+<h3 id="error-1-la-pesadilla-de-las-rutas-y-el-baseurl">Error 1: La pesadilla de las rutas y el &ldquo;baseURL&rdquo;</h3>
+<p>Mi web principal ya vivía felizmente en un repositorio de GitHub, dentro de una ruta específica. Mi idea inicial fue simplemente meter la carpeta generada por Hugo allí y listo.</p>
+<p><strong>El resultado:</strong> Un desastre total. Los estilos no cargaban, la pantalla se veía en blanco y los enlaces me llevaban a páginas de error 404.</p>
+<p><strong>La solución:</strong> Hugo es extremadamente estricto con las rutas relativas. Tuve que configurar la orden exacta de dónde iba a vivir en su archivo maestro <code>hugo.toml</code>, asignándole el <code>baseURL</code> correcto. Eso hizo que todos los enlaces internos funcionaran a la perfección.</p>
+<h3 id="error-2-pelear-contra-la-consola-de-git">Error 2: Pelear contra la consola de Git</h3>
+<p>Soy estratega, no administrador de sistemas. Al principio intenté subir los archivos usando la terminal de comandos. Me encontré con errores pidiéndome credenciales y diciéndome que no estaba en un repositorio.</p>
+<p><strong>La solución:</strong> Dejar el ego técnico a un lado y usar herramientas visuales. Descargué <strong>GitHub Desktop</strong>, cloné mi repositorio en mi PC, pegué los archivos generados y, con dos clics (<em>Commit</em> y <em>Push</em>), el blog estaba online. Simple y sin estrés.</p>
+<h3 id="error-3-romper-la-experiencia-de-usuario-ux">Error 3: Romper la experiencia de usuario (UX)</h3>
+<p>Al principio, logré subir el blog, pero parecía un &ldquo;Frankenstein&rdquo; al mezclar mi diseño con el tema que traía Hugo por defecto (PaperMod). Los menús de navegación te dejaban atrapado y el footer no existía.</p>
+<p><strong>La solución:</strong> Despedir al tema prefabricado y unificar el código en mi propio archivo <code>baseof.html</code>. Integré mi paleta de colores corporativa, mi textura de ruido y reconstruí la navegación. Ahora la experiencia es fluida y 100% coherente con mi marca.</p>
+<h3 id="error-4-el-asesino-silencioso-del-texto-plano">Error 4: El asesino silencioso del texto plano</h3>
+<p>Cuando por fin logré que la página cargara con mi diseño, mi flamante primer artículo se veía horrible: texto plano sin formato, títulos rotos y la fecha marcaba un error extraño.</p>
+<p><strong>El resultado:</strong> Hugo no reconocía el archivo y lo escupía de cualquier manera.</p>
+<p><strong>La solución:</strong> Al copiar y pegar el borrador del texto, se habían añadido &ldquo;caracteres de escape&rdquo; (unas barras invertidas <code>\</code>) justo antes de los guiones de configuración inicial (<code>---</code>) y de las negritas. Esas barras le decían a Hugo: <em>&ldquo;Ignora el código y muéstralo como texto literal&rdquo;</em>. Fue borrar esas barras, dejar el archivo limpio, y la magia del diseño premium apareció al instante.</p>
+<h3 id="conclusión">Conclusión</h3>
+<p>Montar un ecosistema digital robusto requiere paciencia. Hugo es una herramienta increíblemente potente y gratuita, pero no te perdona errores de estructura.</p>
+<p>Hoy, este blog es una realidad. Carga a la velocidad del rayo, no depende de bases de datos lentas y me da el control absoluto sobre mi contenido.</p>
+<blockquote>
+<p>&ldquo;Un buen sistema no es el que se monta rápido, es el que no se cae cuando empiezas a escalar.&rdquo;</p>
+</blockquote>
+<p>Si necesitas auditar la velocidad y conversión de tu propio ecosistema digital, ya sabes dónde encontrarme.</p>
+
+    </div>
+</article>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <ul class="footer-nav">
+                <li><a href="/cmcvtrader/#especialidad">Especialidad</a></li>
+                <li><a href="/cmcvtrader/#metodo">Método</a></li>
+                <li><a href="/cmcvtrader/#contacto">Contacto</a></li>
+                <li><a href="/cmcvtrader/blog/">Blog</a></li>
+            </ul>
+
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/cmcvtrader/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    in
+                </a>
+                <a href="https://github.com/cmcvtrader" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg class="social-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="https://x.com/cmcvtrader" target="_blank" rel="noopener" aria-label="X">
+                    𝕏
+                </a>
+                <a href="https://www.instagram.com/cmcvtrader" target="_blank" rel="noopener" aria-label="Instagram">
+                    ◎
+                </a>
+                <a href="https://www.facebook.com/cmcvtrader" target="_blank" rel="noopener" aria-label="Facebook">
+                    f
+                </a>
+            </div>
+            
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center; opacity: 0.4; font-size: 0.75rem;">
+                <p>© 2026 Maximiliano Castillo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/34635558042" data-umami-event="clic-whatsapp" style="position:fixed; bottom:30px; right:30px; z-index:999; background:var(--sage-green); width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 25px rgba(0,0,0,0.2); text-decoration:none;">
+        <svg viewBox="0 0 24 24" style="width:30px; fill:white;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.from(".hero-content", { opacity: 0, y: 30, duration: 1.5, ease: "power3.out" });
+        });
+    </script>
+</body>
+</html>
