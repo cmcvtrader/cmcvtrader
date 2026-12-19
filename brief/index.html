@@ -63,6 +63,10 @@ headers:{'apikey':'sb_publishable_MWP2a1Kh65mYHCn5C1KWOA_Y4R5Eo7V','Authorizatio
 body:JSON.stringify({nombre:d.get('nombre')||'',email:contacto.indexOf('@')>-1?contacto:'',empresa:d.get('negocio')||'',reto:reto,origen:'brief'})
 }).catch(function(){});
 }catch(_e){}
+// Aviso por correo via Formspree, igual que el formulario de contacto.
+try{
+fetch('https://formspree.io/f/mgoljjor',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nombre:d.get('nombre')||'',contacto:contacto,negocio:d.get('negocio')||'',sector:d.get('sector')||'',zona:d.get('zona')||'',objetivo:d.get('objetivo')||'',actual:d.get('actual')||'',extra:d.get('extra')||'',origen:'brief',_subject:'Nuevo brief web 199 €'})}).catch(function(){});
+}catch(_e){}
 var t='Hola, quiero mi web de 199 €.%0A%0ANombre: '+encodeURIComponent(d.get('nombre'))+'%0AContacto: '+encodeURIComponent(d.get('contacto'))+'%0ANegocio: '+encodeURIComponent(d.get('negocio'))+'%0ASector: '+encodeURIComponent(d.get('sector'))+'%0AZona: '+encodeURIComponent(d.get('zona'))+'%0AObjetivo: '+encodeURIComponent(d.get('objetivo'))+'%0AInstagram/web actual: '+encodeURIComponent(d.get('actual')||'-')+'%0AExtra: '+encodeURIComponent(d.get('extra')||'-');
 window.open('https://wa.me/34635558042?text='+t,'_blank');
 });
