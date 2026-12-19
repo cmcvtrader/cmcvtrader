@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel privado de leads | CMCV Trader</title>
+<style>
+  :root{--marble:#fafaf9;--concrete:#e7e5e4;--ink:#292524;--ink-soft:#57534e;--gold:#f59e0b;--gold-d:#d97706;--error:#b91c1c;--error-bg:#fef2f2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--marble);color:var(--ink);min-height:100vh}
+  header{padding:28px 24px 8px;text-align:center}
+  .brand{font-size:.8rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.7rem,4vw,2.4rem);margin:8px 0 4px}
+  .sub{color:var(--ink-soft);margin:0}
+  main{max-width:1100px;margin:0 auto;padding:24px}
+  .card{background:#fff;border:1px solid var(--concrete);border-radius:18px;padding:28px;box-shadow:0 12px 32px rgba(41,37,36,.06)}
+  .login{max-width:420px;margin:24px auto}
+  label{display:block;font-size:.85rem;font-weight:700;margin:16px 0 6px}
+  input{width:100%;padding:12px 14px;border:1px solid var(--concrete);border-radius:12px;font:inherit;background:var(--marble)}
+  input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--gold);color:#fff}
+  button:hover{background:var(--gold-d)}
+  button[disabled]{opacity:.6;cursor:wait}
+  .login button{width:100%;margin-top:22px}
+  .ghost{background:transparent;color:var(--ink);border:1px solid var(--concrete)}
+  .ghost:hover{background:var(--concrete)}
+  .error{display:none;margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--error-bg);color:var(--error);font-size:.92rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .error.visible{display:block}
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .toolbar .who{color:var(--ink-soft);font-size:.92rem}
+  .toolbar .actions{display:flex;gap:10px}
+  .table-wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.94rem}
+  th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--concrete)}
+  th{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);white-space:nowrap}
+  td{line-height:1.5;word-break:break-word}
+  tr:hover td{background:var(--marble)}
+  .empty,.loading{color:var(--ink-soft);text-align:center;padding:32px 12px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CMCV Trader</div>
+  <h1>Panel privado de leads</h1>
+  <p class="sub">Acceso restringido. Inicia sesión para ver los leads recibidos.</p>
+</header>
+<main>
+  <section id="login-view" class="card login">
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Contraseña</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button id="login-btn" type="submit">Entrar</button>
+      <div id="login-error" class="error" role="alert"></div>
+    </form>
+  </section>
+  <section id="panel-view" class="card" hidden>
+    <div class="toolbar">
+      <span class="who" id="who"></span>
+      <span class="actions">
+        <button id="reload-btn" class="ghost" type="button">Actualizar</button>
+        <button id="logout-btn" type="button">Cerrar sesión</button>
+      </span>
+    </div>
+    <div id="leads-error" class="error" role="alert"></div>
+    <div id="leads-container" class="table-wrap"><p class="loading">Cargando leads…</p></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // Misma URL y clave publicable (anon) que usa getSupaClient() en la web principal.
+  var SUPA_URL = 'https://jofdftrqjvpkfqtwxrlx.supabase.co';
+  var SUPA_KEY = 'sb_publishable_MWP2a1Kh65mYHCn5C1KWOA_Y4R5Eo7V';
+  var supa = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+  var loginView = document.getElementById('login-view');
+  var panelView = document.getElementById('panel-view');
+  var loginForm = document.getElementById('login-form');
+  var loginBtn = document.getElementById('login-btn');
+  var loginError = document.getElementById('login-error');
+  var leadsError = document.getElementById('leads-error');
+  var leadsContainer = document.getElementById('leads-container');
+  var who = document.getElementById('who');
+
+  function showError(el, msg) {
+    el.textContent = msg;
+    el.classList.add('visible');
+  }
+  function hideError(el) {
+    el.textContent = '';
+    el.classList.remove('visible');
+  }
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmtFecha(v) {
+    if (!v) return '';
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return String(v);
+    return d.toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  var ETIQUETAS = {
+    created_at: 'Fecha', fecha: 'Fecha', nombre: 'Nombre', name: 'Nombre',
+    email: 'Email', correo: 'Email', telefono: 'Teléfono', teléfono: 'Teléfono',
+    phone: 'Teléfono', whatsapp: 'WhatsApp', mensaje: 'Mensaje', message: 'Mensaje',
+    asunto: 'Asunto', servicio: 'Servicio', origen: 'Origen', estado: 'Estado', id: 'ID'
+  };
+  var ORDEN = ['created_at', 'fecha', 'nombre', 'name', 'email', 'correo', 'telefono', 'teléfono', 'phone', 'whatsapp', 'mensaje', 'message', 'asunto', 'servicio', 'origen', 'estado'];
+
+  function pintarLeads(rows) {
+    if (!rows || !rows.length) {
+      leadsContainer.innerHTML = '<p class="empty">Todavía no hay leads.</p>';
+      return;
+    }
+    var claves = [];
+    rows.forEach(function (r) {
+      Object.keys(r).forEach(function (k) { if (claves.indexOf(k) === -1) claves.push(k); });
+    });
+    claves.sort(function (a, b) {
+      var ia = ORDEN.indexOf(a), ib = ORDEN.indexOf(b);
+      if (ia === -1 && ib === -1) return a.localeCompare(b);
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
+    var html = '<table><thead><tr>';
+    claves.forEach(function (k) { html += '<th>' + esc(ETIQUETAS[k] || k) + '</th>'; });
+    html += '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      html += '<tr>';
+      claves.forEach(function (k) {
+        var v = (k === 'created_at' || k === 'fecha') ? fmtFecha(r[k]) : r[k];
+        if (v !== null && typeof v === 'object') v = JSON.stringify(v);
+        html += '<td>' + esc(v) + '</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    leadsContainer.innerHTML = html;
+  }
+
+  async function cargarLeads() {
+    hideError(leadsError);
+    leadsContainer.innerHTML = '<p class="loading">Cargando leads…</p>';
+    var res = await supa.from('leads').select('*').order('created_at', { ascending: false });
+    if (res.error && /created_at/i.test(res.error.message || '')) {
+      // La tabla no tiene created_at: se pide sin ordenar y se ordena aquí por fecha si existe.
+      res = await supa.from('leads').select('*');
+      if (!res.error && res.data) {
+        res.data.sort(function (a, b) {
+          return String(b.fecha || b.created_at || '').localeCompare(String(a.fecha || a.created_at || ''));
+        });
+      }
+    }
+    if (res.error) {
+      leadsContainer.innerHTML = '';
+      showError(leadsError, 'No se pudieron cargar los leads. Es posible que las políticas RLS de la tabla «leads» no permitan leerla con tu sesión. Error de Supabase: ' + res.error.message + (res.error.code ? ' (código ' + res.error.code + ')' : ''));
+      return;
+    }
+    pintarLeads(res.data);
+  }
+
+  function mostrarPanel(user) {
+    loginView.hidden = true;
+    panelView.hidden = false;
+    who.textContent = user && user.email ? 'Sesión: ' + user.email : '';
+    cargarLeads();
+  }
+  function mostrarLogin() {
+    panelView.hidden = true;
+    loginView.hidden = false;
+    leadsContainer.innerHTML = '';
+  }
+
+  loginForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    hideError(loginError);
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Entrando…';
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    var res = await supa.auth.signInWithPassword({ email: email, password: password });
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Entrar';
+    if (res.error) {
+      showError(loginError, 'No se pudo iniciar sesión: ' + res.error.message);
+      return;
+    }
+    document.getElementById('password').value = '';
+    mostrarPanel(res.data.user);
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', async function () {
+    await supa.auth.signOut();
+    mostrarLogin();
+  });
+  document.getElementById('reload-btn').addEventListener('click', cargarLeads);
+
+  supa.auth.getSession().then(function (res) {
+    var session = res.data && res.data.session;
+    if (session) mostrarPanel(session.user);
+    else mostrarLogin();
+  });
+</script>
+</body>
+</html>
